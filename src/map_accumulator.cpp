@@ -22,7 +22,7 @@ private:
 public:
     MapAccumulator() : global_map_(new pcl::PointCloud<pcl::PointXYZI>()) {
         nh_.param("leaf_size_dense", leaf_size_dense_, 0.05);
-        nh_.param("leaf_size_voxel", leaf_size_voxel_, 0.1x0);
+        nh_.param("leaf_size_voxel", leaf_size_voxel_, 0.10);
         nh_.param("max_range", max_range_, 100.0); // Alles über 100m wird ignoriert
 
         sub_cloud_ = nh_.subscribe("/cloud_registered", 10, &MapAccumulator::cloudCallback, this);
