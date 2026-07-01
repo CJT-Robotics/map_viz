@@ -4,7 +4,7 @@
 #include <pcl/point_cloud.h>
 #include <pcl/point_types.h>
 #include <pcl/filters/voxel_grid.h>
-#include <pcl/filters/passthrough.h> // NEU: Für den Entfernungsfilter
+#include <pcl/filters/passthrough.h>
 
 class MapAccumulator {
 private:
@@ -23,12 +23,12 @@ public:
     MapAccumulator() : global_map_(new pcl::PointCloud<pcl::PointXYZI>()) {
         nh_.param("leaf_size_dense", leaf_size_dense_, 0.05);
         nh_.param("leaf_size_voxel", leaf_size_voxel_, 0.10);
-        nh_.param("max_range", max_range_, 100.0); // Alles über 100m wird ignoriert
+        nh_.param("max_range", max_range_, 5.0);
 
         sub_cloud_ = nh_.subscribe("/cloud_registered", 10, &MapAccumulator::cloudCallback, this);
         
-        pub_map_ = nh_.advertise<sensor_msgs::PointCloud2>("/map_accumulated", 1);
-        pub_voxel_ = nh_.advertise<sensor_msgs::PointCloud2>("/map_voxelized", 1);
+        pub_map_ = nh_.advertise<sensor_msgs::PointCloud2>("map_accumulated", 1);
+        pub_voxel_ = nh_.advertise<sensor_msgs::PointCloud2>("map_voxelized", 1);
         
         ROS_INFO("Map Accumulator gestartet. Warte auf /cloud_registered...");
     }
